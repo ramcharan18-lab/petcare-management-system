@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Users</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #198754;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            margin: 30px auto;
+        }
+
+        .add-btn {
+            display: inline-block;
+            background: #198754;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 25px;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .user-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .user-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .user-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #198754;
+            margin-bottom: 10px;
+        }
+
+        .user-card h3 {
+            color: #198754;
+            margin: 10px 0;
+        }
+
+        .user-card p {
+            color: #555;
+            margin: 8px 0;
+            word-break: break-word;
+        }
+
+        .actions {
+            margin-top: 18px;
+        }
+
+        .edit {
+            background: #0d6efd;
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-right: 8px;
+        }
+
+        .delete {
+            background: #dc3545;
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #198754;
+            text-decoration: none;
+        }
+
+        .no-users {
+            text-align: center;
+            color: #666;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Pet Care Management System</h1>
+    <h3>Manage Users</h3>
+</header>
+
+<div class="container">
+
+    <a href="/add_user" class="add-btn">
+        + Add New User
+    </a>
+
+    <div class="card-container">
+
+        {% for user in users %}
+
+        <div class="user-card">
+
+            {% if user.image %}
+                <img src="{{ user.image }}" alt="{{ user.name }}">
+            {% else %}
+                <img src="https://placehold.co/120x120?text=User"
+                     alt="User Image">
+            {% endif %}
+
+            <h3>{{ user.name }}</h3>
+
+            <p><strong>User ID:</strong> {{ user.user_id }}</p>
+            <p><strong>Email:</strong> {{ user.email }}</p>
+            <p><strong>Phone:</strong> {{ user.phone or 'Not provided' }}</p>
+            <p><strong>Address:</strong> {{ user.address or 'Not provided' }}</p>
+
+            <div class="actions">
+
+                <a href="/edit_user/{{ user.user_id }}"
+                   class="edit">Edit</a>
+
+                <a href="/delete_user/{{ user.user_id }}"
+                   class="delete"
+                   onclick="return confirm('Are you sure you want to delete this user?')">
+                   Delete
+                </a>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="no-users">
+            <h3>No Users Found</h3>
+            <p>Click Add New User to register a user.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <a href="/" class="back">← Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

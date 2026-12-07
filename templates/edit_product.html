@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Product</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f5;
+            margin: 0;
+        }
+
+        header {
+            background: #198754;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .form-container {
+            width: 400px;
+            background: white;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px #ccc;
+        }
+
+        h2 {
+            text-align: center;
+            color: #198754;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 7px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            background: #198754;
+            color: white;
+            border: none;
+            padding: 12px;
+            margin-top: 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #146c43;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #198754;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Pet Care Management System</h1>
+</header>
+
+<div class="form-container">
+
+    <h2>Edit Product</h2>
+
+    <form action="/edit_product/{{ product.product_id }}" method="post">
+
+        <label>Product Name</label>
+        <input type="text"
+               name="product_name"
+               value="{{ product.product_name }}"
+               required>
+
+        <label>Category</label>
+        <select name="category" required>
+
+            {% if product.category not in ['Dog Food', 'Cat Food', 'Bird Food', 'Rabbit Food', 'Accessories', 'Toys', 'Grooming'] %}
+                <option value="{{ product.category }}" selected>
+                    {{ product.category }}
+                </option>
+            {% endif %}
+
+            <option value="Dog Food"
+                {% if product.category == 'Dog Food' %}selected{% endif %}>
+                Dog Food
+            </option>
+
+            <option value="Cat Food"
+                {% if product.category == 'Cat Food' %}selected{% endif %}>
+                Cat Food
+            </option>
+
+            <option value="Bird Food"
+                {% if product.category == 'Bird Food' %}selected{% endif %}>
+                Bird Food
+            </option>
+
+            <option value="Rabbit Food"
+                {% if product.category == 'Rabbit Food' %}selected{% endif %}>
+                Rabbit Food
+            </option>
+
+            <option value="Accessories"
+                {% if product.category == 'Accessories' %}selected{% endif %}>
+                Accessories
+            </option>
+
+            <option value="Toys"
+                {% if product.category == 'Toys' %}selected{% endif %}>
+                Toys
+            </option>
+
+            <option value="Grooming"
+                {% if product.category == 'Grooming' %}selected{% endif %}>
+                Grooming
+            </option>
+
+        </select>
+
+        <label>Description</label>
+        <textarea name="description" rows="4">{{ product.description or '' }}</textarea>
+
+        <label>Quantity</label>
+        <input type="number"
+               name="quantity"
+               value="{{ product.quantity }}"
+               min="0"
+               required>
+
+        <label>Price (₹)</label>
+        <input type="number"
+               name="price"
+               value="{{ product.price }}"
+               step="0.01"
+               min="0"
+               required>
+
+        <label>Image URL</label>
+        <input type="url"
+               name="image_url"
+               value="{{ product.image_url or '' }}"
+               placeholder="Enter product image URL">
+
+        <button type="submit">Update Product</button>
+
+    </form>
+
+    <a href="/products">Back to Products</a>
+
+</div>
+
+</body>
+</html>
